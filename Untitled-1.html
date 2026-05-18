@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Fixed Navbar</title>
+  <style>
+    /* Reset and base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 2000px; /* Just to allow scrolling */
+      background: #f5f5f5;
+    }
+
+    /* Navbar default styles */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: transparent;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: black;
+      transition: color 0.3s;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+
+    nav ul li {
+      margin-left: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: black;
+      font-size: 16px;
+      position: relative;
+      padding: 5px 0;
+      transition: color 0.3s;
+    }
+
+    /* Hover underline animation */
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0%;
+      background-color: #007BFF;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    nav ul li a:hover {
+      color: #007BFF;
+    }
+
+    /* Navbar style after scrolling */
+    nav.scrolled {
+      background-color: #333;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    nav.scrolled .logo,
+    nav.scrolled ul li a {
+      color: white;
+    }
+
+    /* Content styles */
+    section {
+      padding: 150px 40px 40px 40px;
+    }
+
+    section h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    section p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* Optional: smooth scroll for anchor links */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="logo">MySite</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Sections -->
+  <section id="home">
+    <h1>Welcome to MySite</h1>
+    <p>I AM A STUDENT HERE TO HELP YOU OUT</p>
+  </section>
+
+  <section id="about">
+    <h1>About Us</h1>
+    <p>WE HELP YOU WITH ASSIGNMENTS.</p>
+  </section>
+
+  <section id="services">
+    <h1>Our Services</h1>
+    <p>HELP YOU CODE,HELP IN ASSIGNMENTS,CONNECTION BUILDUP WITH SENIORS.</p>
+  </section>
+
+  <section id="contact">
+    <h1>Contact Us</h1>
+    <p>BOBBY+91 67890 45678.</p>
+  </section>
+
+  <!-- JavaScript -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+</body>
+</html>
